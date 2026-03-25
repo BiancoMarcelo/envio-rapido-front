@@ -1,0 +1,155 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  color: white;
+  margin-bottom: 40px;
+}
+
+.header h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.botoes {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.btn-link {
+  padding: 12px 24px;
+  background: white;
+  color: #667eea;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+}
+
+.btn-logout {
+  padding: 12px 24px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.loading, .vazio {
+  background: white;
+  padding: 60px;
+  border-radius: 16px;
+  text-align: center;
+  color: #666;
+  font-size: 18px;
+}
+
+.erro {
+  background: #ffe6e6;
+  color: #dc3545;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.lista-envios {
+  display: grid;
+  gap: 20px;
+}
+
+.card-envio {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.card-envio:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.id-envio {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.info-linha {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.info-linha:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-weight: 600;
+  color: #667eea;
+}
+
+.valor {
+  color: #333;
+  font-weight: 500;
+}
+
+.frete-info {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 3px solid #667eea;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.frete-item {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.frete-item strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #667eea;
+  font-size: 16px;
+}
+
+.frete-item span {
+  color: #333;
+  font-size: 14px;
+}

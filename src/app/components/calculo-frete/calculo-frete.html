@@ -1,0 +1,104 @@
+<div class="container">
+  <h2>Calcular Frete</h2>
+
+  <form (ngSubmit)="calcular()">
+    <div>
+      <label>Nome do Remetente:</label>
+      <input 
+        type="text" 
+        [(ngModel)]="nomeRemetente" 
+        name="nomeRemetente"
+        placeholder="Digite o nome do Remetente"
+        [class.campo-invalido]="tentouEnviar && !nomeRemetente"
+      >
+    </div>
+
+    <div>
+      <label>CEP Origem:</label>
+      <input 
+        type="text" 
+        [(ngModel)]="cepOrigem" 
+        name="cepOrigem" 
+        placeholder="Digite o CEP de Origem"
+        mask="00000-000"
+        [class.campo-invalido]="tentouEnviar && (!cepOrigem || cepOrigem.replace('-','').length !== 8)"
+      >
+    </div>
+
+    <div>
+      <label>CEP Destino:</label>
+      <input 
+        type="text" 
+        [(ngModel)]="cepDestino" 
+        name="cepDestino" 
+        (input)="onCepDestinoChange()"
+        placeholder="Digite o CEP de Destino"
+        [class.campo-invalido]="tentouEnviar && (!cepDestino || cepDestino.replace('-','').length !== 8)"
+      >
+      <small *ngIf="buscandoCepDestino" class="buscando">Buscando endereço...</small>
+    </div>
+
+    <div>
+      <label>Largura da Caixa (cm):</label>
+      <input 
+        type="number" 
+        [(ngModel)]="larguraCaixa" 
+        name="larguraCaixa"
+        placeholder="Digite a largura da caixa"
+        [class.campo-invalido]="tentouEnviar && !larguraCaixa"
+      >
+    </div>
+
+    <div>
+      <label>Altura da Caixa (cm):</label>
+      <input 
+        type="number" 
+        [(ngModel)]="alturaCaixa" 
+        name="alturaCaixa"
+        placeholder="Digite a altura da caixa"
+        [class.campo-invalido]="tentouEnviar && !alturaCaixa"
+      >
+    </div>
+
+    <div>
+      <label>Comprimento da Caixa (cm):</label>
+      <input 
+        type="number" 
+        [(ngModel)]="comprimentoCaixa" 
+        name="comprimentoCaixa"
+        placeholder="Digite o comprimento da caixa"
+        [class.campo-invalido]="tentouEnviar && !comprimentoCaixa"
+      >
+    </div>
+
+    <div>
+      <label>Endereço (opcional):</label>
+      <input type="text" [(ngModel)]="endereco" name="endereco"
+      placeholder="Endereço é preenchido automaticamente">
+    </div>
+
+    <button type="submit" [disabled]="carregando">
+      {{ carregando ? 'Calculando...' : 'Calcular Frete' }}
+    </button>
+
+    <p class="erro" *ngIf="erro">{{ erro }}</p>
+  </form>
+
+  <div class="resultado" *ngIf="resultado">
+    <h3>✅ {{ resultado.mensagem }}</h3>
+    
+    <div *ngIf="resultado.frete">
+      <div class="frete-opcao">
+        <h4>📦 PAC</h4>
+        <p><strong>Valor:</strong> R$ {{ resultado.frete.valorPAC }}</p>
+        <p><strong>Prazo:</strong> {{ resultado.frete.prazoPAC }}</p>
+      </div>
+
+      <div class="frete-opcao">
+        <h4>⚡ SEDEX</h4>
+        <p><strong>Valor:</strong> R$ {{ resultado.frete.valorSEDEX }}</p>
+        <p><strong>Prazo:</strong> {{ resultado.frete.prazoSEDEX }} dias</p>
+      </div>
+    </div>
+  </div>
+</div>

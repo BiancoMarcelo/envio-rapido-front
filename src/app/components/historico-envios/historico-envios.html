@@ -1,0 +1,58 @@
+<div class="container">
+  <div class="header">
+    <h2>Histórico de Envios</h2>
+    <div class="botoes">
+      <a routerLink="/calculo-frete" class="btn-link">Novo Cálculo</a>
+      <button class="btn-logout" (click)="sair()">Sair</button>
+    </div>
+  </div>
+
+  <div *ngIf="carregando" class="loading">
+    Carregando histórico...
+  </div>
+
+  <div *ngIf="erro" class="erro">
+    {{ erro }}
+  </div>
+
+  <div *ngIf="!carregando && envios.length === 0" class="vazio">
+    Nenhum envio encontrado. <a routerLink="/calculo-frete">Calcular primeiro frete</a>
+  </div>
+
+  <div class="lista-envios" *ngIf="!carregando && envios.length > 0">
+    <div class="card-envio" *ngFor="let envio of envios">
+      <div class="card-header">
+        <h3>{{ envio.nomeRemetente }}</h3>
+        <span class="id-envio">#{{ envio.id }}</span>
+      </div>
+
+      <div class="card-body">
+        <div class="info-linha">
+          <span class="label">CEP Origem:</span>
+          <span class="valor">{{ envio.cepOrigem }}</span>
+        </div>
+
+        <div class="info-linha">
+          <span class="label">CEP Destino:</span>
+          <span class="valor">{{ envio.cepDestino }}</span>
+        </div>
+
+        <div class="info-linha">
+          <span class="label">Dimensões (L x A x C):</span>
+          <span class="valor">{{ envio.larguraCaixa }} x {{ envio.alturaCaixa }} x {{ envio.comprimentoCaixa }} cm</span>
+        </div>
+
+        <div class="frete-info" *ngIf="envio.frete">
+          <div class="frete-item">
+            <strong>📦 PAC:</strong>
+            <span>R$ {{ envio.frete.valorPAC }} - {{ envio.frete.prazoPAC }}</span>
+          </div>
+          <div class="frete-item">
+            <strong>⚡ SEDEX:</strong>
+            <span>R$ {{ envio.frete.valorSEDEX }} - {{ envio.frete.prazoSEDEX }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

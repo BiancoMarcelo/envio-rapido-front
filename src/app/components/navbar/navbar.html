@@ -1,0 +1,21 @@
+<nav class="navbar" *ngIf="isLoggedIn()">
+  <div class="navbar-container">
+    <div class="navbar-logo">
+      <span>🚚 Envio Rápido</span>
+    </div>
+
+    <ul class="navbar-menu">
+      <li>
+        <a routerLink="/home" routerLinkActive="active">Home</a>
+      </li>
+      <li>
+        <a routerLink="/calculo-frete" routerLinkActive="active">Calcular Frete</a>
+      </li>
+      <li>
+        <a routerLink="/historico" routerLinkActive="active">Histórico</a>
+      </li>
+    </ul>
+
+    <button class="btn-logout" (click)="sair()">Sair</button>
+  </div>
+</nav>
